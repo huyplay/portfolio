@@ -21,14 +21,23 @@ import tailwind from "./tech/tailwind.png";
 import typescript from "./tech/typescript.png";
 import threejs from "./tech/threejs.svg";
 
-import meta from "./company/meta.png";
-import shopify from "./company/shopify.png";
-import starbucks from "./company/starbucks.png";
-import tesla from "./company/tesla.png";
+import java from "./tech/java.svg";
+import springboot from "./tech/springboot.svg";
+import python from "./tech/python.svg";
+import csharp from "./tech/csharp.svg";
+import php from "./tech/php.svg";
+import postgresql from "./tech/postgresql.svg";
+import mysql from "./tech/mysql.svg";
+import bootstrap from "./tech/bootstrap.svg";
 
-import carrent from "./carrent.png";
-import jobit from "./jobit.png";
-import tripguide from "./tripguide.png";
+import aistudyhubIcon from "./company/aistudyhub.svg";
+import zillcodeIcon from "./company/zillcode.svg";
+import zillhostIcon from "./company/zillhost.svg";
+import fptIcon from "./company/fpt.svg";
+
+import aistudyhub from "./aistudyhub.jpg";
+import zillcode from "./zillcode.jpg";
+import zillhost from "./zillhost.jpg";
 
 export {
   logo,
@@ -52,11 +61,19 @@ export {
   tailwind,
   typescript,
   threejs,
-  meta,
-  shopify,
-  starbucks,
-  tesla,
-  carrent,
-  jobit,
-  tripguide,
+  java,
+  springboot,
+  python,
+  csharp,
+  php,
+  postgresql,
+  mysql,
+  bootstrap,
+  aistudyhubIcon,
+  zillcodeIcon,
+  zillhostIcon,
+  fptIcon,
+  aistudyhub,
+  zillcode,
+  zillhost,
 };

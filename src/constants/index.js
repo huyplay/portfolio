@@ -4,26 +4,41 @@ import {
   creator,
   web,
   javascript,
-  typescript,
   html,
-  css,
   reactjs,
-  redux,
-  tailwind,
-  nodejs,
-  mongodb,
   git,
-  figma,
-  docker,
-  meta,
-  starbucks,
-  tesla,
-  shopify,
-  carrent,
-  jobit,
-  tripguide,
-  threejs,
+  java,
+  springboot,
+  python,
+  csharp,
+  php,
+  postgresql,
+  mysql,
+  bootstrap,
+  aistudyhubIcon,
+  zillcodeIcon,
+  zillhostIcon,
+  fptIcon,
+  aistudyhub,
+  zillcode,
+  zillhost,
 } from "../assets";
+
+export const profile = {
+  name: "Truong Dan Huy",
+  shortName: "Huy",
+  role: "Software Engineering",
+  phone: "0326 181205",
+  phoneHref: "tel:+84326181205",
+  email: "contact@huyplay.vn",
+  github: "https://github.com/huyplay",
+  githubLabel: "github.com/huyplay",
+  linkedin: "https://www.linkedin.com/in/huyplay",
+  linkedinLabel: "linkedin.com/in/huyplay",
+  location: "Thu Duc, Ho Chi Minh",
+  education: "FPT University (2023 - Present) · GPA: 3.3/4",
+  interests: ["Listen to audiobooks", "Technology"],
+};
 
 export const navLinks = [
   {
@@ -35,6 +50,10 @@ export const navLinks = [
     title: "Work",
   },
   {
+    id: "projects",
+    title: "Projects",
+  },
+  {
     id: "contact",
     title: "Contact",
   },
@@ -42,224 +61,239 @@ export const navLinks = [
 
 const services = [
   {
-    title: "Web Developer",
+    title: "AI & RAG Developer",
+    icon: creator,
+  },
+  {
+    title: "Full-Stack Developer",
     icon: web,
   },
   {
-    title: "React Native Developer",
-    icon: mobile,
-  },
-  {
-    title: "Backend Developer",
+    title: "Backend & Systems",
     icon: backend,
   },
   {
-    title: "Content Creator",
-    icon: creator,
+    title: "OCR & Document AI",
+    icon: mobile,
   },
 ];
 
 const technologies = [
   {
-    name: "HTML 5",
-    icon: html,
+    name: "Java",
+    icon: java,
   },
   {
-    name: "CSS 3",
-    icon: css,
+    name: "Spring Boot",
+    icon: springboot,
   },
   {
-    name: "JavaScript",
-    icon: javascript,
+    name: "Python",
+    icon: python,
   },
   {
-    name: "TypeScript",
-    icon: typescript,
+    name: "C#",
+    icon: csharp,
+  },
+  {
+    name: "PHP",
+    icon: php,
   },
   {
     name: "React JS",
     icon: reactjs,
   },
   {
-    name: "Redux Toolkit",
-    icon: redux,
+    name: "PostgreSQL",
+    icon: postgresql,
   },
   {
-    name: "Tailwind CSS",
-    icon: tailwind,
+    name: "MySQL",
+    icon: mysql,
   },
   {
-    name: "Node JS",
-    icon: nodejs,
+    name: "Bootstrap",
+    icon: bootstrap,
   },
   {
-    name: "MongoDB",
-    icon: mongodb,
+    name: "JavaScript",
+    icon: javascript,
   },
   {
-    name: "Three JS",
-    icon: threejs,
+    name: "HTML 5",
+    icon: html,
   },
   {
-    name: "git",
+    name: "Git",
     icon: git,
-  },
-  {
-    name: "figma",
-    icon: figma,
-  },
-  {
-    name: "docker",
-    icon: docker,
   },
 ];
 
 const experiences = [
   {
-    title: "React.js Developer",
-    company_name: "Starbucks",
-    icon: starbucks,
-    iconBg: "#383E56",
-    date: "March 2020 - April 2021",
+    title: "Java Developer — Project Leader",
+    company_name: "AI Study Hub (Team Project)",
+    icon: aistudyhubIcon,
+    iconBg: "#1d1836",
+    date: "May 2026 - Present",
     points: [
-      "Developing and maintaining web applications using React.js and other related technologies.",
-      "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-      "Implementing responsive design and ensuring cross-browser compatibility.",
-      "Participating in code reviews and providing constructive feedback to other developers.",
+      "Developed a full-stack AI platform using React, Spring Boot, and PostgreSQL.",
+      "Built RAG-based AI Q&A with document processing, embeddings, semantic search, and citations.",
+      "Integrated Gemini and OpenAI for AI chat, quiz generation, flashcards, and moderation.",
+      "Implemented RBAC, AI quota management, reputation, community, and admin features.",
     ],
   },
   {
-    title: "React Native Developer",
-    company_name: "Tesla",
-    icon: tesla,
+    title: "PHP Developer",
+    company_name: "ZillHost.Com (Personal Project)",
+    icon: zillhostIcon,
+    iconBg: "#151a30",
+    date: "January 2025 - Present",
+    points: [
+      "Built a hosting sales platform based on WHMCS.",
+      "Designed custom landing pages and optimized UI/UX for WHMCS.",
+      "Handled Ubuntu server setup, cPanel hosting configuration, and service deployment.",
+      "Managed the system end-to-end and optimized service performance.",
+    ],
+  },
+  {
+    title: "Software Engineering Student",
+    company_name: "FPT University · GPA: 3.3/4",
+    icon: fptIcon,
     iconBg: "#E6DEDD",
-    date: "Jan 2021 - Feb 2022",
+    date: "2023 - Present",
     points: [
-      "Developing and maintaining web applications using React.js and other related technologies.",
-      "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-      "Implementing responsive design and ensuring cross-browser compatibility.",
-      "Participating in code reviews and providing constructive feedback to other developers.",
+      "Third-year Software Engineering student building hands-on AI and full-stack software solutions.",
+      "Specialized in OCR and document processing (image/PDF extraction) alongside RAG and LLM APIs.",
+      "Participated in the 2025 F-Talent Code Competition organized by FPT University across all campuses nationwide.",
     ],
   },
   {
-    title: "Web Developer",
-    company_name: "Shopify",
-    icon: shopify,
-    iconBg: "#383E56",
-    date: "Jan 2022 - Jan 2023",
+    title: "PHP Developer",
+    company_name: "ZillCode.Com (Personal Project)",
+    icon: zillcodeIcon,
+    iconBg: "#1d1836",
+    date: "July 2022 - Present",
     points: [
-      "Developing and maintaining web applications using React.js and other related technologies.",
-      "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-      "Implementing responsive design and ensuring cross-browser compatibility.",
-      "Participating in code reviews and providing constructive feedback to other developers.",
-    ],
-  },
-  {
-    title: "Full stack Developer",
-    company_name: "Meta",
-    icon: meta,
-    iconBg: "#E6DEDD",
-    date: "Jan 2023 - Present",
-    points: [
-      "Developing and maintaining web applications using React.js and other related technologies.",
-      "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-      "Implementing responsive design and ensuring cross-browser compatibility.",
-      "Participating in code reviews and providing constructive feedback to other developers.",
+      "Developed from scratch using pure PHP across 4 years of continuous building.",
+      "Built an e-commerce-style platform for selling source code and digital services.",
+      "Engineered the PHP backend, MySQL database, and Bootstrap frontend.",
+      "Gained hands-on experience operating, maintaining, and optimizing production websites.",
     ],
   },
 ];
 
-const testimonials = [
+const credentials = [
   {
-    testimonial:
-      "I thought it was impossible to make a website as beautiful as our product, but Rick proved me wrong.",
-    name: "Sara Lee",
-    designation: "CFO",
-    company: "Acme Co",
-    image: "https://randomuser.me/api/portraits/women/4.jpg",
+    year: "2026",
+    title: "Java Servlet Development",
+    issuer: "EDUCBA",
+    category: "Certification",
+    description:
+      "Server-side Java web architecture, servlet lifecycle, session management, and enterprise backend fundamentals.",
   },
   {
-    testimonial:
-      "I've never met a web developer who truly cares about their clients' success like Rick does.",
-    name: "Chris Brown",
-    designation: "COO",
-    company: "DEF Corp",
-    image: "https://randomuser.me/api/portraits/men/5.jpg",
+    year: "2025",
+    title: "Core Java",
+    issuer: "LearnQuest",
+    category: "Certification",
+    description:
+      "Object-oriented software design, collections, generics, exception handling, and core Java SE best practices.",
   },
   {
-    testimonial:
-      "After Rick optimized our website, our traffic increased by 50%. We can't thank them enough!",
-    name: "Lisa Wang",
-    designation: "CTO",
-    company: "456 Enterprises",
-    image: "https://randomuser.me/api/portraits/women/6.jpg",
+    year: "2025",
+    title: "AI For Everyone",
+    issuer: "DeepLearning.AI",
+    category: "Certification",
+    description:
+      "Strategic understanding of AI workflows, machine learning systems, and applying Generative AI to real-world products.",
+  },
+  {
+    year: "2025",
+    title: "F-Talent Code Competitions",
+    issuer: "FPT University",
+    category: "Activity",
+    description:
+      "Participated in the F-Talent Code program, a competitive programming contest organized nationwide across all FPT University campuses.",
+  },
+  {
+    year: "2024",
+    title: "VSTEP LEVEL 3",
+    issuer: "English Certificate",
+    category: "Certification",
+    description:
+      "Vietnamese Standardized Test of English Proficiency (Level 3) supporting technical reading, documentation, and teamwork.",
   },
 ];
 
 const projects = [
   {
-    name: "Car Rent",
+    name: "AI Study Hub",
     description:
-      "Web-based platform that allows users to search, book, and manage car rentals from various providers, providing a convenient and efficient solution for transportation needs.",
+      "Full-stack AI learning platform powered by React, Spring Boot, and PostgreSQL. Features RAG-based AI Q&A with document processing, embeddings, semantic search, and citations, plus Gemini/OpenAI chat, quizzes, flashcards, moderation, RBAC, and AI quota management.",
     tags: [
       {
         name: "react",
         color: "blue-text-gradient",
       },
       {
-        name: "mongodb",
+        name: "spring-boot",
         color: "green-text-gradient",
       },
       {
-        name: "tailwind",
+        name: "postgresql",
         color: "pink-text-gradient",
       },
+      {
+        name: "rag-ai",
+        color: "orange-text-gradient",
+      },
     ],
-    image: carrent,
-    source_code_link: "https://github.com/",
+    image: aistudyhub,
+    source_code_link: "https://github.com/SWP-TEAM-4/AI-Study-Hub",
   },
   {
-    name: "Job IT",
+    name: "ZillCode.Com",
     description:
-      "Web application that enables users to search for job openings, view estimated salary ranges for positions, and locate available jobs based on their current location.",
+      "E-commerce-style platform for selling source code and digital services, developed from scratch in pure PHP over 4 years of continuous building. Built with a PHP backend, MySQL database, and Bootstrap frontend with hands-on production optimization.",
     tags: [
       {
-        name: "react",
+        name: "php",
         color: "blue-text-gradient",
       },
       {
-        name: "restapi",
+        name: "mysql",
         color: "green-text-gradient",
       },
       {
-        name: "scss",
+        name: "bootstrap",
         color: "pink-text-gradient",
       },
     ],
-    image: jobit,
-    source_code_link: "https://github.com/",
+    image: zillcode,
+    source_code_link: "https://github.com/huyplay",
   },
   {
-    name: "Trip Guide",
+    name: "ZillHost.Com",
     description:
-      "A comprehensive travel booking platform that allows users to book flights, hotels, and rental cars, and offers curated recommendations for popular destinations.",
+      "Hosting sales and service management platform built on WHMCS with custom-designed landing pages and UI/UX optimization. Covers Ubuntu server setup, cPanel hosting configuration, automated service deployment, and ongoing performance tuning.",
     tags: [
       {
-        name: "nextjs",
+        name: "php",
         color: "blue-text-gradient",
       },
       {
-        name: "supabase",
+        name: "whmcs",
         color: "green-text-gradient",
       },
       {
-        name: "css",
+        name: "ubuntu-cpanel",
         color: "pink-text-gradient",
       },
     ],
-    image: tripguide,
-    source_code_link: "https://github.com/",
+    image: zillhost,
+    source_code_link: "https://github.com/huyplay",
   },
 ];
 
-export { services, technologies, experiences, testimonials, projects };
+export { services, technologies, experiences, credentials, projects };

@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 
 import { styles } from "../styles";
+import { profile } from "../constants";
 import { EarthCanvas } from "./canvas";
 import { SectionWrapper } from "../hoc";
 import { slideIn } from "../utils/motion";
@@ -16,10 +17,10 @@ const Contact = () => {
   });
 
   const [loading, setLoading] = useState(false);
+  const [statusMessage, setStatusMessage] = useState(null);
 
   const handleChange = (e) => {
-    const { target } = e;
-    const { name, value } = target;
+    const { name, value } = e.target;
 
     setForm({
       ...form,
@@ -29,25 +30,49 @@ const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    setStatusMessage(null);
+
+    const serviceId = import.meta.env.VITE_APP_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      const subject = encodeURIComponent(
+        `Portfolio Inquiry from ${form.name || "Visitor"}`
+      );
+      const body = encodeURIComponent(
+        `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
+      );
+      window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+      setStatusMessage({
+        type: "info",
+        text: `Opening your email client to send directly to ${profile.email}.`,
+      });
+      return;
+    }
+
     setLoading(true);
 
     emailjs
       .send(
-        import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
+        serviceId,
+        templateId,
         {
           from_name: form.name,
-          to_name: "JavaScript Mastery",
+          to_name: profile.name,
           from_email: form.email,
-          to_email: "sujata@jsmastery.pro",
+          to_email: profile.email,
           message: form.message,
         },
-        import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
+        publicKey
       )
       .then(
         () => {
           setLoading(false);
-          alert("Thank you. I will get back to you as soon as possible.");
+          setStatusMessage({
+            type: "success",
+            text: "Thank you. I will get back to you as soon as possible.",
+          });
 
           setForm({
             name: "",
@@ -58,8 +83,10 @@ const Contact = () => {
         (error) => {
           setLoading(false);
           console.error(error);
-
-          alert("Ahh, something went wrong. Please try again.");
+          setStatusMessage({
+            type: "error",
+            text: `Could not send automatically. Please email me at ${profile.email}.`,
+          });
         }
       );
   };
@@ -75,48 +102,108 @@ const Contact = () => {
         <p className={styles.sectionSubText}>Get in touch</p>
         <h3 className={styles.sectionHeadText}>Contact.</h3>
 
+        <div className='mt-6 grid sm:grid-cols-2 gap-3 text-[14px] bg-tertiary/60 p-4 rounded-xl border border-white/10'>
+          <a
+            href={`mailto:${profile.email}`}
+            className='text-white-100 hover:text-[#915EFF] transition-colors truncate'
+          >
+            <span className='text-secondary block text-[12px]'>Email</span>
+            {profile.email}
+          </a>
+          <a
+            href={profile.phoneHref}
+            className='text-white-100 hover:text-[#915EFF] transition-colors'
+          >
+            <span className='text-secondary block text-[12px]'>Phone</span>
+            {profile.phone}
+          </a>
+          <a
+            href={profile.github}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='text-white-100 hover:text-[#915EFF] transition-colors truncate'
+          >
+            <span className='text-secondary block text-[12px]'>GitHub</span>
+            {profile.githubLabel}
+          </a>
+          <a
+            href={profile.linkedin}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='text-white-100 hover:text-[#915EFF] transition-colors truncate'
+          >
+            <span className='text-secondary block text-[12px]'>LinkedIn</span>
+            {profile.linkedinLabel}
+          </a>
+          <div className='sm:col-span-2 text-white-100'>
+            <span className='text-secondary block text-[12px]'>Location</span>
+            {profile.location}
+          </div>
+        </div>
+
         <form
           ref={formRef}
           onSubmit={handleSubmit}
-          className='mt-12 flex flex-col gap-8'
+          autoComplete='off'
+          className='mt-8 flex flex-col gap-6'
         >
           <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Your Name</span>
+            <span className='text-white font-medium mb-3'>Your Name</span>
             <input
               type='text'
               name='name'
+              required
+              autoComplete='name'
               value={form.name}
               onChange={handleChange}
-              placeholder="What's your good name?"
+              placeholder="What's your name?"
               className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
             />
           </label>
           <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Your email</span>
+            <span className='text-white font-medium mb-3'>Your Email</span>
             <input
               type='email'
               name='email'
+              required
+              autoComplete='email'
               value={form.email}
               onChange={handleChange}
-              placeholder="What's your web address?"
+              placeholder="What's your email address?"
               className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
             />
           </label>
           <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Your Message</span>
+            <span className='text-white font-medium mb-3'>Your Message</span>
             <textarea
-              rows={7}
+              rows={6}
               name='message'
+              required
               value={form.message}
               onChange={handleChange}
-              placeholder='What you want to say?'
+              placeholder='What would you like to discuss?'
               className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
             />
           </label>
 
+          {statusMessage && (
+            <p
+              className={`text-[14px] ${
+                statusMessage.type === "error"
+                  ? "text-red-400"
+                  : statusMessage.type === "success"
+                  ? "text-emerald-400"
+                  : "text-secondary"
+              }`}
+            >
+              {statusMessage.text}
+            </p>
+          )}
+
           <button
             type='submit'
-            className='bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary'
+            disabled={loading}
+            className='bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary disabled:opacity-50 disabled:cursor-not-allowed'
           >
             {loading ? "Sending..." : "Send"}
           </button>

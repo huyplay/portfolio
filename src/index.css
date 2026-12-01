@@ -13,6 +13,14 @@
   color-scheme: dark;
 }
 
+html,
+body {
+  overflow-x: clip;
+  background-color: #050816;
+  scrollbar-width: thin;
+  scrollbar-color: #2c2552 #050816;
+}
+
 .hash-span {
   margin-top: -100px;
   padding-bottom: 100px;
