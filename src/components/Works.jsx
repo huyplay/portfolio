@@ -14,12 +14,13 @@ const ProjectCard = ({
   description,
   tags,
   image,
+  imageClass,
   source_code_link,
 }) => {
   return (
     <motion.div
-      variants={fadeIn("up", "spring", index * 0.5, 0.75)}
-      className='sm:w-[360px] w-full flex'
+      variants={fadeIn("up", "spring", index * 0.35, 0.75)}
+      className='w-full flex'
     >
       <Tilt
         options={{
@@ -30,11 +31,11 @@ const ProjectCard = ({
         className='bg-tertiary p-5 rounded-2xl w-full flex flex-col justify-between'
       >
         <div>
-          <div className='relative w-full h-[230px]'>
+          <div className='relative w-full h-[250px] rounded-2xl overflow-hidden'>
             <img
               src={image}
               alt={`${name} preview`}
-              className='w-full h-full object-cover rounded-2xl'
+              className={`w-full h-full rounded-2xl ${imageClass || "object-cover"}`}
             />
 
             <div className='absolute inset-0 flex justify-end m-3 card-img_hover'>
@@ -43,7 +44,7 @@ const ProjectCard = ({
                 target='_blank'
                 rel='noopener noreferrer'
                 aria-label={`View ${name} on GitHub`}
-                className='black-gradient w-11 h-11 rounded-full flex justify-center items-center cursor-pointer'
+                className='black-gradient w-11 h-11 rounded-full flex justify-center items-center cursor-pointer shadow-md'
               >
                 <img
                   src={github}
@@ -90,14 +91,14 @@ const Works = () => {
           variants={fadeIn("", "", 0.1, 1)}
           className='mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]'
         >
-          Following projects showcase my skills and hands-on experience across
-          AI/RAG systems, full-stack web engineering, and hosting platforms. Each
-          project reflects my ability to architect end-to-end products, solve
+          Following projects showcase my skills and hands-on experience across AWS
+          Cloud architecture, CI/CD automation, AI/RAG systems, and full-stack web
+          engineering. Each project reflects my ability to lead teams, solve
           real-world problems, and operate systems reliably in production.
         </motion.p>
       </div>
 
-      <div className='mt-20 flex flex-wrap justify-center xl:justify-start gap-7'>
+      <div className='mt-20 grid grid-cols-1 md:grid-cols-2 gap-8'>
         {projects.map((project, index) => (
           <ProjectCard key={`project-${index}`} index={index} {...project} />
         ))}

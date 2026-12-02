@@ -3,26 +3,28 @@ import {
   backend,
   creator,
   web,
-  javascript,
-  html,
+  typescript,
   reactjs,
   git,
+  docker,
   java,
   springboot,
   python,
   csharp,
   php,
   postgresql,
-  mysql,
-  bootstrap,
+  aws,
+  cicd,
   aistudyhubIcon,
   zillcodeIcon,
   zillhostIcon,
   fptIcon,
   researchIcon,
+  awsIcon,
   aistudyhub,
   zillcode,
   zillhost,
+  brandtracker,
 } from "../assets";
 
 export const profile = {
@@ -62,6 +64,10 @@ export const navLinks = [
 
 const services = [
   {
+    title: "AWS Cloud & CI/CD",
+    icon: backend,
+  },
+  {
     title: "AI & RAG Developer",
     icon: creator,
   },
@@ -70,16 +76,24 @@ const services = [
     icon: web,
   },
   {
-    title: "Backend & Systems",
-    icon: backend,
-  },
-  {
     title: "OCR & Document AI",
     icon: mobile,
   },
 ];
 
 const technologies = [
+  {
+    name: "AWS Cloud",
+    icon: aws,
+  },
+  {
+    name: "CI / CD",
+    icon: cicd,
+  },
+  {
+    name: "Docker",
+    icon: docker,
+  },
   {
     name: "Java",
     icon: java,
@@ -93,7 +107,7 @@ const technologies = [
     icon: python,
   },
   {
-    name: "C#",
+    name: "C# / .NET",
     icon: csharp,
   },
   {
@@ -105,24 +119,12 @@ const technologies = [
     icon: reactjs,
   },
   {
+    name: "TypeScript",
+    icon: typescript,
+  },
+  {
     name: "PostgreSQL",
     icon: postgresql,
-  },
-  {
-    name: "MySQL",
-    icon: mysql,
-  },
-  {
-    name: "Bootstrap",
-    icon: bootstrap,
-  },
-  {
-    name: "JavaScript",
-    icon: javascript,
-  },
-  {
-    name: "HTML 5",
-    icon: html,
   },
   {
     name: "Git",
@@ -131,6 +133,19 @@ const technologies = [
 ];
 
 const experiences = [
+  {
+    title: "AWS Intern — Project Lead",
+    company_name: "Amazon Web Services (AWS) · BrandTracker",
+    icon: awsIcon,
+    iconBg: "#232F3E",
+    date: "September 14, 2026 - December 14, 2026",
+    points: [
+      "Led the BrandTracker AI social listening and brand reputation CRM platform team during an AWS internship (github.com/AwsStartup/brand-tracker).",
+      "Architected a 74-resource Multi-AZ AWS Cloud infrastructure in ap-southeast-1 with CloudFormation (CloudFront, AWS WAF, ALB, VPC, ECS Fargate, RDS SQL Server Multi-AZ, EFS, S3 SSE-KMS, Amazon Bedrock, CloudWatch, SNS, SES, Budgets).",
+      "Built automated CI/CD pipelines using GitHub Actions OIDC, Docker, and Amazon ECR with immutable @sha256 rollouts, EF Core database migrations, and automated rollback.",
+      "Engineered .NET 10, TypeScript/React, and 5-tier local ONNX/E5 + Bedrock AI pipelines alongside a live 15-service AWS Control Hub (/admin/cloud).",
+    ],
+  },
   {
     title: "Research Team Leader & Corresponding Author",
     company_name: "Buildability & Mutation Strength in Java Unit Test Generation · FPT University",
@@ -177,7 +192,7 @@ const experiences = [
     iconBg: "#E6DEDD",
     date: "2023 - Present",
     points: [
-      "Third-year Software Engineering student building hands-on AI and full-stack software solutions.",
+      "Third-year Software Engineering student building hands-on AI, cloud, and full-stack software solutions.",
       "Specialized in OCR and document processing (image/PDF extraction) alongside RAG and LLM APIs.",
       "Participated in the 2025 F-Talent Code Competition organized by FPT University across all campuses nationwide.",
     ],
@@ -251,6 +266,32 @@ const credentials = [
 ];
 
 const projects = [
+  {
+    name: "BrandTracker (AWS Cloud & CI/CD)",
+    description:
+      "AI-powered social listening and brand reputation CRM platform led during my AWS internship. Architected on a 74-resource Multi-AZ AWS CloudFormation stack (ECS Fargate, CloudFront, WAF, RDS SQL Server, S3, EFS, Amazon Bedrock) with .NET 10, TypeScript/React, and GitHub Actions OIDC CI/CD rollouts.",
+    tags: [
+      {
+        name: "aws-cloud",
+        color: "orange-text-gradient",
+      },
+      {
+        name: "ci-cd",
+        color: "green-text-gradient",
+      },
+      {
+        name: "dotnet-10",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "typescript",
+        color: "pink-text-gradient",
+      },
+    ],
+    image: brandtracker,
+    imageClass: "bg-white object-contain p-2",
+    source_code_link: "https://github.com/AwsStartup/brand-tracker",
+  },
   {
     name: "AI Study Hub",
     description:

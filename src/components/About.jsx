@@ -49,14 +49,12 @@ const About = () => {
       >
         I&apos;m <span className='text-white font-semibold'>{profile.name}</span>, a
         third-year Software Engineering student at FPT University (GPA: 3.3/4) based
-        in {profile.location}. I have hands-on experience in AI and full-stack
-        development using Python, Java Spring Boot, C#, PHP, React, and PostgreSQL,
-        alongside OCR &amp; image/PDF document processing, RAG architectures,
-        embeddings, semantic search, and LLM APIs. I also lead empirical software
-        engineering research evaluating LLM-based vs search-based Java unit test
-        generation (GPT-4o-mini vs EvoSuite). Passionate about applying AI to
-        real-world problems, building impactful software, and listening to audiobooks
-        while keeping up with new technology.
+        in {profile.location} and an AWS Intern leading cloud-native projects. I have
+        hands-on experience across AWS Cloud (ECS Fargate, CloudFormation,
+        CloudFront, WAF, RDS, S3, EFS, Bedrock), CI/CD pipelines (GitHub Actions
+        OIDC, Docker, ECR), and full-stack development using Python, Java Spring
+        Boot, C# / .NET 10, PHP, React, TypeScript, and PostgreSQL—alongside OCR,
+        RAG/LLM systems, and empirical software engineering research.
       </motion.p>
 
       <div className='mt-20 flex flex-wrap justify-center xl:justify-start gap-10'>

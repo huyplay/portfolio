@@ -29,16 +29,20 @@ import php from "./tech/php.svg";
 import postgresql from "./tech/postgresql.svg";
 import mysql from "./tech/mysql.svg";
 import bootstrap from "./tech/bootstrap.svg";
+import aws from "./tech/aws.svg";
+import cicd from "./tech/cicd.svg";
 
 import aistudyhubIcon from "./company/aistudyhub.svg";
 import zillcodeIcon from "./company/zillcode.svg";
 import zillhostIcon from "./company/zillhost.svg";
 import fptIcon from "./company/fpt.svg";
 import researchIcon from "./company/research.svg";
+import awsIcon from "./company/aws.svg";
 
 import aistudyhub from "./aistudyhub.jpg";
 import zillcode from "./zillcode.jpg";
 import zillhost from "./zillhost.jpg";
+import brandtracker from "./brandtracker.png";
 
 export {
   logo,
@@ -70,12 +74,16 @@ export {
   postgresql,
   mysql,
   bootstrap,
+  aws,
+  cicd,
   aistudyhubIcon,
   zillcodeIcon,
   zillhostIcon,
   fptIcon,
   researchIcon,
+  awsIcon,
   aistudyhub,
   zillcode,
   zillhost,
+  brandtracker,
 };

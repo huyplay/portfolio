@@ -15,6 +15,12 @@ Personal 3D developer portfolio built with **React**, **Three.js / React Three F
   - Role: Team Leader & Corresponding Author (`Dan Huy Truong*`, FPT University, Ho Chi Minh City)
   - Artifact: [se-research-lab/java-test-generation-reproducibility](https://github.com/se-research-lab/java-test-generation-reproducibility)
 
+## Cloud & CI/CD Internship Experience
+
+- **AWS Intern — BrandTracker Project Lead** *(September 14, 2026 – December 14, 2026)*
+  - Repository: [AwsStartup/brand-tracker](https://github.com/AwsStartup/brand-tracker)
+  - Stack: AWS Cloud (Multi-AZ CloudFormation, ECS Fargate, CloudFront, WAF, RDS SQL Server, S3, EFS, Bedrock), GitHub Actions OIDC CI/CD, Docker, Amazon ECR, .NET 10, TypeScript/React
+
 ## Tech Stack
 
 - React 18 & Vite 4
