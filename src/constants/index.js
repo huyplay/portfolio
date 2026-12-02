@@ -19,6 +19,7 @@ import {
   zillcodeIcon,
   zillhostIcon,
   fptIcon,
+  researchIcon,
   aistudyhub,
   zillcode,
   zillhost,
@@ -131,6 +132,19 @@ const technologies = [
 
 const experiences = [
   {
+    title: "Research Team Leader & Corresponding Author",
+    company_name: "Buildability & Mutation Strength in Java Unit Test Generation · FPT University",
+    icon: researchIcon,
+    iconBg: "#1d1836",
+    date: "July 2026 - October 2026",
+    points: [
+      'Led a 6-author research team and served as Corresponding Author on "Buildability and Mutation Strength in Java Unit Test Generation: GPT-4o-mini vs EvoSuite".',
+      "Compared zero-shot GPT-4o-mini against EvoSuite (E0/E1) on 300 Java classes across 30 open-source Maven and Gradle repositories under JDK 8.",
+      "Separated process-gate buildability (20.33% GPT vs 52.67% E0; 222 confirmed E1 gates) from PIT mutation strength (58.44% vs 59.16% on the 49-class common-gate cohort; 12.75% vs 34.28% across 279 determinate pairs).",
+      "Applied Wilcoxon signed-rank, exact McNemar, Holm correction, and 20,000-draw repository-cluster bootstrap analyses with reproducible artifact manifests.",
+    ],
+  },
+  {
     title: "Java Developer — Project Leader",
     company_name: "AI Study Hub (Team Project)",
     icon: aistudyhubIcon,
@@ -184,6 +198,16 @@ const experiences = [
 ];
 
 const credentials = [
+  {
+    year: "Jul - Oct 2026",
+    title: "Buildability and Mutation Strength in Java Unit Test Generation: GPT-4o-mini vs EvoSuite",
+    issuer: "FPT University · Leader & Corresponding Author",
+    category: "Research Paper",
+    description:
+      "Empirical comparison of zero-shot GPT-4o-mini vs EvoSuite across 300 Java classes (30 repositories), distinguishing process-gate buildability from PIT mutation strength.",
+    link: "https://github.com/se-research-lab/java-test-generation-reproducibility",
+    linkLabel: "Artifact Repo",
+  },
   {
     year: "2026",
     title: "Java Servlet Development",

@@ -9,6 +9,12 @@ Personal 3D developer portfolio built with **React**, **Three.js / React Three F
 - **GitHub:** [github.com/huyplay](https://github.com/huyplay)
 - **LinkedIn:** [linkedin.com/in/huyplay](https://www.linkedin.com/in/huyplay)
 
+## Research Publication
+
+- **Buildability and Mutation Strength in Java Unit Test Generation: GPT-4o-mini vs EvoSuite** *(July 2026 – October 2026)*
+  - Role: Team Leader & Corresponding Author (`Dan Huy Truong*`, FPT University, Ho Chi Minh City)
+  - Artifact: [se-research-lab/java-test-generation-reproducibility](https://github.com/se-research-lab/java-test-generation-reproducibility)
+
 ## Tech Stack
 
 - React 18 & Vite 4

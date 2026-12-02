@@ -52,7 +52,9 @@ const About = () => {
         in {profile.location}. I have hands-on experience in AI and full-stack
         development using Python, Java Spring Boot, C#, PHP, React, and PostgreSQL,
         alongside OCR &amp; image/PDF document processing, RAG architectures,
-        embeddings, semantic search, and LLM APIs. Passionate about applying AI to
+        embeddings, semantic search, and LLM APIs. I also lead empirical software
+        engineering research evaluating LLM-based vs search-based Java unit test
+        generation (GPT-4o-mini vs EvoSuite). Passionate about applying AI to
         real-world problems, building impactful software, and listening to audiobooks
         while keeping up with new technology.
       </motion.p>

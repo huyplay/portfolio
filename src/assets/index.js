@@ -34,6 +34,7 @@ import aistudyhubIcon from "./company/aistudyhub.svg";
 import zillcodeIcon from "./company/zillcode.svg";
 import zillhostIcon from "./company/zillhost.svg";
 import fptIcon from "./company/fpt.svg";
+import researchIcon from "./company/research.svg";
 
 import aistudyhub from "./aistudyhub.jpg";
 import zillcode from "./zillcode.jpg";
@@ -73,6 +74,7 @@ export {
   zillcodeIcon,
   zillhostIcon,
   fptIcon,
+  researchIcon,
   aistudyhub,
   zillcode,
   zillhost,
