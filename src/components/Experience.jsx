@@ -61,10 +61,10 @@ const Experience = () => {
     <>
       <motion.div variants={textVariant()}>
         <p className={`${styles.sectionSubText} text-center`}>
-          What I have done so far
+          Hành trình đã qua
         </p>
         <h2 className={`${styles.sectionHeadText} text-center`}>
-          Work &amp; Education.
+          Kinh nghiệm &amp; học vấn.
         </h2>
       </motion.div>
 

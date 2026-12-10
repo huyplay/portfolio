@@ -28,7 +28,7 @@ import {
 } from "../assets";
 
 export const profile = {
-  name: "Truong Dan Huy",
+  name: "Trương Đan Huy",
   shortName: "Huy",
   role: "Software Engineering",
   phone: "0326 181205",
@@ -39,26 +39,27 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/huyplay",
   linkedinLabel: "linkedin.com/in/huyplay",
   location: "Thu Duc, Ho Chi Minh",
-  education: "FPT University (2023 - Present) · GPA: 3.3/4",
+  education: "Đại học FPT · GPA 3.3/4",
+  graduationYear: 2027,
   interests: ["Listen to audiobooks", "Technology"],
 };
 
 export const navLinks = [
   {
-    id: "about",
-    title: "About",
+    id: "kora-war",
+    title: "Kora War",
+  },
+  {
+    id: "game-product",
+    title: "Game Design",
   },
   {
     id: "work",
-    title: "Work",
-  },
-  {
-    id: "projects",
-    title: "Projects",
+    title: "Kinh nghiệm",
   },
   {
     id: "contact",
-    title: "Contact",
+    title: "Liên hệ",
   },
 ];
 
@@ -134,13 +135,13 @@ const technologies = [
 
 const experiences = [
   {
-    title: "AWS Intern — Project Lead",
-    company_name: "Amazon Web Services (AWS) · BrandTracker",
+    title: "Workforce Bootcamp Intern — Project Lead",
+    company_name: "AWS Vietnam · First Cloud AI Journey · BrandTracker",
     icon: awsIcon,
     iconBg: "#232F3E",
     date: "September 14, 2026 - December 14, 2026",
     points: [
-      "Led the BrandTracker AI social listening and brand reputation CRM platform team during an AWS internship (github.com/AwsStartup/brand-tracker).",
+      "Led a three-person team building BrandTracker, an AI social listening and brand reputation CRM platform (github.com/AwsStartup/brand-tracker).",
       "Architected a 74-resource Multi-AZ AWS Cloud infrastructure in ap-southeast-1 with CloudFormation (CloudFront, AWS WAF, ALB, VPC, ECS Fargate, RDS SQL Server Multi-AZ, EFS, S3 SSE-KMS, Amazon Bedrock, CloudWatch, SNS, SES, Budgets).",
       "Built automated CI/CD pipelines using GitHub Actions OIDC, Docker, and Amazon ECR with immutable @sha256 rollouts, EF Core database migrations, and automated rollback.",
       "Engineered .NET 10, TypeScript/React, and 5-tier local ONNX/E5 + Bedrock AI pipelines alongside a live 15-service AWS Control Hub (/admin/cloud).",
@@ -192,7 +193,7 @@ const experiences = [
     iconBg: "#E6DEDD",
     date: "2023 - Present",
     points: [
-      "Third-year Software Engineering student building hands-on AI, cloud, and full-stack software solutions.",
+      "Final-year Software Engineering student, with expected graduation in 2027.",
       "Specialized in OCR and document processing (image/PDF extraction) alongside RAG and LLM APIs.",
       "Participated in the 2025 F-Talent Code Competition organized by FPT University across all campuses nationwide.",
     ],

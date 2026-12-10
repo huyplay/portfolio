@@ -39,22 +39,19 @@ const About = () => {
   return (
     <>
       <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>Introduction</p>
-        <h2 className={styles.sectionHeadText}>Overview.</h2>
+        <p className={styles.sectionSubText}>Giới thiệu</p>
+        <h2 className={styles.sectionHeadText}>Về mình.</h2>
       </motion.div>
 
       <motion.p
         variants={fadeIn("", "", 0.1, 1)}
         className='mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]'
       >
-        I&apos;m <span className='text-white font-semibold'>{profile.name}</span>, a
-        third-year Software Engineering student at FPT University (GPA: 3.3/4) based
-        in {profile.location} and an AWS Intern leading cloud-native projects. I have
-        hands-on experience across AWS Cloud (ECS Fargate, CloudFormation,
-        CloudFront, WAF, RDS, S3, EFS, Bedrock), CI/CD pipelines (GitHub Actions
-        OIDC, Docker, ECR), and full-stack development using Python, Java Spring
-        Boot, C# / .NET 10, PHP, React, TypeScript, and PostgreSQL—alongside OCR,
-        RAG/LLM systems, and empirical software engineering research.
+        Mình là <span className='text-white font-semibold'>{profile.name}</span>,
+        sinh viên Kỹ thuật phần mềm tại {profile.education}, dự kiến tốt nghiệp năm {profile.graduationYear}.
+        Trong chương trình First Cloud AI Journey của AWS Vietnam, mình dẫn nhóm ba người xây BrandTracker
+        bằng C#/.NET và TypeScript. Mình muốn áp dụng kinh nghiệm lập trình và kiểm thử đó
+        vào việc làm prototype, quan sát người chơi và điều chỉnh gameplay qua từng lần thử.
       </motion.p>
 
       <div className='mt-20 flex flex-wrap justify-center xl:justify-start gap-10'>

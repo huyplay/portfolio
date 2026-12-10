@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect, useRef, useState } from "react";
 
 import { styles } from "../styles";
 import { navLinks, profile } from "../constants";
@@ -9,100 +8,131 @@ const Navbar = () => {
   const [active, setActive] = useState("");
   const [toggle, setToggle] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const toggleButton = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      if (scrollTop > 100) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(window.scrollY > 100);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!toggle) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setToggle(false);
+        toggleButton.current?.focus();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [toggle]);
+
   return (
-    <nav
+    <header
       className={`${
         styles.paddingX
-      } w-full flex items-center py-5 fixed top-0 z-20 ${
-        scrolled ? "bg-primary" : "bg-transparent"
+      } w-full flex items-center py-5 fixed top-0 z-20 transition-colors duration-200 ${
+        scrolled || toggle
+          ? "bg-primary/95 backdrop-blur-md shadow-lg shadow-black/25"
+          : "bg-transparent"
       }`}
     >
-      <div className='w-full flex justify-between items-center max-w-7xl mx-auto'>
-        <Link
-          to='/'
-          className='flex items-center gap-2'
+      <nav
+        aria-label='Điều hướng chính'
+        className='w-full flex justify-between items-center max-w-7xl mx-auto gap-4'
+      >
+        <a
+          href='#top'
+          className='flex items-center gap-2.5 shrink-0'
           onClick={() => {
             setActive("");
-            window.scrollTo(0, 0);
+            setToggle(false);
           }}
         >
-          <img src={logo} alt='Truong Dan Huy logo' className='w-9 h-9 object-contain' />
-          <p className='text-white text-[18px] font-bold cursor-pointer flex'>
-            {profile.name} &nbsp;
-            <span className='md:block hidden'>| {profile.role}</span>
-          </p>
-        </Link>
+          <img
+            src={logo}
+            alt='Logo Trương Đan Huy'
+            className='w-9 h-9 object-contain shrink-0'
+          />
+          <span className='text-white text-[18px] font-bold cursor-pointer flex items-center whitespace-nowrap'>
+            {profile.name}
+            <span className='xl:inline hidden text-secondary font-medium'>
+              &nbsp;| {profile.role}
+            </span>
+          </span>
+        </a>
 
-        <ul className='list-none hidden sm:flex flex-row gap-10'>
+        <ul className='list-none hidden md:flex flex-row items-center md:gap-7 lg:gap-10'>
           {navLinks.map((nav) => (
-            <li
-              key={nav.id}
-              className={`${
-                active === nav.title ? "text-white" : "text-secondary"
-              } hover:text-white text-[18px] font-medium cursor-pointer`}
-              onClick={() => setActive(nav.title)}
-            >
-              <a href={`#${nav.id}`}>{nav.title}</a>
+            <li key={nav.id}>
+              <a
+                href={`#${nav.id}`}
+                onClick={() => setActive(nav.title)}
+                className={`${
+                  active === nav.title ? "text-white" : "text-secondary"
+                } hover:text-white text-[16px] lg:text-[18px] font-medium whitespace-nowrap transition-colors py-1`}
+              >
+                {nav.title}
+              </a>
             </li>
           ))}
         </ul>
 
-        <div className='sm:hidden flex flex-1 justify-end items-center'>
+        <div className='md:hidden flex flex-1 justify-end items-center'>
           <button
+            ref={toggleButton}
             type='button'
-            aria-label={toggle ? "Close menu" : "Open menu"}
+            aria-label={toggle ? "Đóng menu" : "Mở menu"}
             aria-expanded={toggle}
-            onClick={() => setToggle(!toggle)}
-            className='w-11 h-11 flex items-center justify-center rounded-lg cursor-pointer'
+            aria-controls='mobile-nav-menu'
+            onClick={() => setToggle((prev) => !prev)}
+            className='w-11 h-11 flex items-center justify-center rounded-lg cursor-pointer hover:bg-tertiary/70 transition-colors'
           >
             <img
               src={toggle ? close : menu}
-              alt='menu'
-              className='w-[28px] h-[28px] object-contain'
+              alt=''
+              className='w-[26px] h-[26px] object-contain'
             />
           </button>
 
           <div
+            id='mobile-nav-menu'
             className={`${
               !toggle ? "hidden" : "flex"
-            } p-6 black-gradient absolute top-20 right-0 mx-4 my-2 min-w-[160px] z-10 rounded-xl`}
+            } p-6 black-gradient border border-white/10 shadow-card absolute top-20 right-4 min-w-[200px] z-30 rounded-xl`}
           >
-            <ul className='list-none flex justify-end items-start flex-1 flex-col gap-4'>
+            <ul className='list-none flex justify-end items-stretch flex-1 flex-col gap-2'>
               {navLinks.map((nav) => (
-                <li
-                  key={nav.id}
-                  className={`font-poppins font-medium cursor-pointer text-[16px] ${
-                    active === nav.title ? "text-white" : "text-secondary"
-                  }`}
-                  onClick={() => {
-                    setToggle(!toggle);
-                    setActive(nav.title);
-                  }}
-                >
-                  <a href={`#${nav.id}`}>{nav.title}</a>
+                <li key={nav.id}>
+                  <a
+                    href={`#${nav.id}`}
+                    onClick={() => {
+                      setToggle(false);
+                      setActive(nav.title);
+                    }}
+                    className={`block py-2 font-medium text-[16px] transition-colors ${
+                      active === nav.title
+                        ? "text-white"
+                        : "text-secondary hover:text-white"
+                    }`}
+                  >
+                    {nav.title}
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 };
 

@@ -82,8 +82,8 @@ const Works = () => {
   return (
     <>
       <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>My work</p>
-        <h2 className={styles.sectionHeadText}>Projects.</h2>
+        <p className={styles.sectionSubText}>Dự án khác</p>
+        <h2 className={styles.sectionHeadText}>Dự án phần mềm khác.</h2>
       </motion.div>
 
       <div className='w-full flex'>
@@ -91,10 +91,7 @@ const Works = () => {
           variants={fadeIn("", "", 0.1, 1)}
           className='mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]'
         >
-          Following projects showcase my skills and hands-on experience across AWS
-          Cloud architecture, CI/CD automation, AI/RAG systems, and full-stack web
-          engineering. Each project reflects my ability to lead teams, solve
-          real-world problems, and operate systems reliably in production.
+          Các dự án full-stack, AI và cloud mình đã xây dựng và vận hành.
         </motion.p>
       </div>
 
