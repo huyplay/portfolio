@@ -46,7 +46,7 @@ const Navbar = () => {
       }`}
     >
       <nav
-        aria-label='Điều hướng chính'
+        aria-label='Main navigation'
         className='w-full flex justify-between items-center max-w-7xl mx-auto gap-4'
       >
         <a
@@ -59,7 +59,7 @@ const Navbar = () => {
         >
           <img
             src={logo}
-            alt='Logo Trương Đan Huy'
+            alt=''
             className='w-9 h-9 object-contain shrink-0'
           />
           <span className='text-white text-[18px] font-bold cursor-pointer flex items-center whitespace-nowrap'>
@@ -90,7 +90,7 @@ const Navbar = () => {
           <button
             ref={toggleButton}
             type='button'
-            aria-label={toggle ? "Đóng menu" : "Mở menu"}
+            aria-label={toggle ? "Close menu" : "Open menu"}
             aria-expanded={toggle}
             aria-controls='mobile-nav-menu'
             onClick={() => setToggle((prev) => !prev)}

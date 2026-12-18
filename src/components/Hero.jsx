@@ -1,10 +1,9 @@
 import React, { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
-import battleImage from "../assets/kora-war-battle.jpg";
+import { brandtracker } from "../assets";
 import { styles } from "../styles";
 import { profile } from "../constants";
-import { koraWar } from "../constants/games";
 import { ComputersCanvas } from "./canvas";
 import CanvasErrorBoundary from "./CanvasErrorBoundary";
 
@@ -14,50 +13,20 @@ const Hero = ({ canRender3D = false }) => {
   const show3D = canRender3D && !canvasFailed;
 
   const staticFallback = (
-    <div className={`w-full max-w-7xl mx-auto ${styles.paddingX}`}>
-      <div className='max-w-4xl mx-auto green-pink-gradient p-[1px] rounded-[20px] shadow-card'>
-        <figure className='bg-tertiary rounded-[20px] overflow-hidden'>
-          <div className='px-5 py-3 bg-black-100/90 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-[13px]'>
-            <span className='inline-flex items-center gap-2.5 text-white font-semibold'>
-              <span
-                className='w-2.5 h-2.5 rounded-full bg-[#915EFF] shrink-0'
-                aria-hidden='true'
-              />
-              Kora War
-            </span>
-            <span className='text-secondary'>3D Mobile · PvP 1v1</span>
-          </div>
-
-          <a
-            href='#gameplay'
-            aria-label='Đến video gameplay Kora War'
-            className='group relative block overflow-hidden'
-          >
-            <img
-              src={battleImage}
-              alt='Chiến trường Kora War với ba làn, hiệu ứng phép và các thẻ bài'
-              width='960'
-              height='540'
-              className='w-full aspect-video object-cover block'
-            />
-            <span
-              aria-hidden='true'
-              className='absolute inset-0 bg-primary/25 group-hover:bg-primary/10 transition-colors flex items-center justify-center'
-            >
-              <span className='w-14 h-14 rounded-full bg-primary/85 border border-white/30 group-hover:bg-[#915EFF] group-hover:border-[#915EFF] text-white flex items-center justify-center pl-1 text-[18px] shadow-lg transition-colors'>
-                ▶
-              </span>
-            </span>
-          </a>
-
-          <figcaption className='px-5 py-3 bg-black-100/90 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[13px] text-secondary'>
-            <span>Chiến trường 3 làn · Mô phỏng tất định 20 Hz</span>
-            <span className='text-[#915EFF] font-semibold'>
-              Xem video gameplay ↓
-            </span>
-          </figcaption>
-        </figure>
-      </div>
+    <div className={`w-full max-w-3xl mx-auto ${styles.paddingX}`}>
+      <a
+        href='#brandtracker'
+        className='block rounded-2xl bg-tertiary border border-white/20 p-3 shadow-card hover:border-[#915EFF] transition-colors'
+      >
+        <img
+          src={brandtracker}
+          alt=''
+          className='w-full max-h-[320px] aspect-video object-contain rounded-xl bg-white'
+        />
+        <span className='block px-2 pt-3 pb-1 text-sm font-semibold'>
+          Explore BrandTracker <span aria-hidden='true'>↓</span>
+        </span>
+      </a>
     </div>
   );
 
@@ -82,38 +51,29 @@ const Hero = ({ canRender3D = false }) => {
             id='portfolio-title'
             className={`${styles.heroHeadText} text-white`}
           >
-            Chào, mình là{" "}
+            Hi, I&apos;m{" "}
             <span className='text-[#915EFF]'>{profile.shortName}</span>
           </h1>
           <p className={`${styles.heroSubText} mt-2 text-white-100 max-w-3xl`}>
-            Mình phát triển <span className='text-white font-semibold'>Kora War</span>,
-            game thẻ bài chiến thuật 3D cho mobile.
+            I build full-stack applications, AWS infrastructure, and AI systems.
           </p>
 
           <p className='mt-3 text-secondary text-[14px] sm:text-[15px] leading-[24px]'>
-            {profile.education} · Tốt nghiệp dự kiến {profile.graduationYear}
+            {profile.education} · Expected graduation {profile.graduationYear}
           </p>
 
           <div className='mt-5 flex flex-wrap items-center gap-3'>
             <a
-              href='#kora-war'
+              href='#projects'
               className='inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#915EFF] hover:bg-[#7d49f2] text-white text-[15px] font-semibold shadow-lg shadow-[#915EFF]/25 transition-colors'
             >
-              Khám phá Kora War <span aria-hidden='true'>↓</span>
+              View projects <span aria-hidden='true'>↓</span>
             </a>
             <a
-              href='#gameplay'
+              href='#contact'
               className='inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-tertiary/90 border border-white/20 hover:border-[#915EFF] text-white-100 hover:text-white text-[15px] font-medium transition-colors'
             >
-              Xem gameplay <span aria-hidden='true'>▶</span>
-            </a>
-            <a
-              href={koraWar.repository}
-              target='_blank'
-              rel='noopener noreferrer'
-              className='inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-black-100/80 border border-white/20 hover:border-[#915EFF] text-secondary hover:text-white text-[15px] font-medium transition-colors'
-            >
-              Mã nguồn <span aria-hidden='true'>↗</span>
+              Get in touch
             </a>
           </div>
         </div>
@@ -133,8 +93,8 @@ const Hero = ({ canRender3D = false }) => {
 
       <div className='w-full flex justify-center items-center z-10'>
         <a
-          href='#kora-war'
-          aria-label='Cuộn xuống dự án Kora War'
+          href='#projects'
+          aria-label='Scroll to selected projects'
           className='rounded-3xl p-1 inline-flex'
         >
           <div className='w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2'>

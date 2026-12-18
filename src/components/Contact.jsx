@@ -100,8 +100,7 @@ const Contact = ({ canRender3D }) => {
         variants={slideIn("left", "tween", 0.2, 1)}
         className='flex-[0.75] bg-black-100 p-8 rounded-2xl'
       >
-        <p className={styles.sectionSubText}>Kết nối</p>
-        <h2 className={styles.sectionHeadText}>Liên hệ.</h2>
+        <h2 className={styles.sectionHeadText}>Contact.</h2>
 
         <div className='mt-6 grid sm:grid-cols-2 gap-3 text-[14px] bg-tertiary/60 p-4 rounded-xl border border-white/10'>
           <a

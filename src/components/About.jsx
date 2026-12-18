@@ -39,19 +39,19 @@ const About = () => {
   return (
     <>
       <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>Giới thiệu</p>
-        <h2 className={styles.sectionHeadText}>Về mình.</h2>
+        <h2 className={styles.sectionHeadText}>About me.</h2>
       </motion.div>
 
       <motion.p
         variants={fadeIn("", "", 0.1, 1)}
         className='mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]'
       >
-        Mình là <span className='text-white font-semibold'>{profile.name}</span>,
-        sinh viên Kỹ thuật phần mềm tại {profile.education}, dự kiến tốt nghiệp năm {profile.graduationYear}.
-        Trong chương trình First Cloud AI Journey của AWS Vietnam, mình dẫn nhóm ba người xây BrandTracker
-        bằng C#/.NET và TypeScript. Mình muốn áp dụng kinh nghiệm lập trình và kiểm thử đó
-        vào việc làm prototype, quan sát người chơi và điều chỉnh gameplay qua từng lần thử.
+        I&apos;m <span className='text-white font-semibold'>{profile.name}</span>,
+        a final-year software engineering student at FPT University. I build
+        web applications with React, .NET, and Spring Boot, deploy services on
+        AWS, and build AI features that retrieve and cite source documents.
+        Through AWS Vietnam&apos;s First Cloud AI Journey, I led the three-person
+        team behind BrandTracker. I also led development of AI Study Hub.
       </motion.p>
 
       <div className='mt-20 flex flex-wrap justify-center xl:justify-start gap-10'>

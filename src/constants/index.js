@@ -26,11 +26,12 @@ import {
   zillhost,
   brandtracker,
 } from "../assets";
+import koraWarBattle from "../assets/kora-war-battle.jpg";
 
 export const profile = {
-  name: "Trương Đan Huy",
+  name: "Truong Dan Huy",
   shortName: "Huy",
-  role: "Software Engineering",
+  role: "Full-Stack Engineering",
   phone: "0326 181205",
   phoneHref: "tel:+84326181205",
   email: "contact@huyplay.vn",
@@ -39,42 +40,42 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/huyplay",
   linkedinLabel: "linkedin.com/in/huyplay",
   location: "Thu Duc, Ho Chi Minh",
-  education: "Đại học FPT · GPA 3.3/4",
+  education: "FPT University · GPA 3.3/4",
   graduationYear: 2027,
   interests: ["Listen to audiobooks", "Technology"],
 };
 
 export const navLinks = [
   {
-    id: "kora-war",
-    title: "Kora War",
+    id: "projects",
+    title: "Projects",
   },
   {
-    id: "game-product",
-    title: "Game Design",
+    id: "about",
+    title: "About",
   },
   {
     id: "work",
-    title: "Kinh nghiệm",
+    title: "Experience",
   },
   {
     id: "contact",
-    title: "Liên hệ",
+    title: "Contact",
   },
 ];
 
 const services = [
   {
+    title: "Full-Stack Engineering",
+    icon: web,
+  },
+  {
     title: "AWS Cloud & CI/CD",
     icon: backend,
   },
   {
-    title: "AI & RAG Developer",
+    title: "Applied AI & RAG",
     icon: creator,
-  },
-  {
-    title: "Full-Stack Developer",
-    icon: web,
   },
   {
     title: "OCR & Document AI",
@@ -266,11 +267,17 @@ const credentials = [
   },
 ];
 
-const projects = [
+const featuredProjects = [
   {
-    name: "BrandTracker (AWS Cloud & CI/CD)",
+    id: "brandtracker",
+    name: "BrandTracker",
+    role: "Project Lead · AWS First Cloud AI Journey",
     description:
-      "AI-powered social listening and brand reputation CRM platform led during my AWS internship. Architected on a 74-resource Multi-AZ AWS CloudFormation stack (ECS Fargate, CloudFront, WAF, RDS SQL Server, S3, EFS, Amazon Bedrock) with .NET 10, TypeScript/React, and GitHub Actions OIDC CI/CD rollouts.",
+      "An AI-powered social listening and CRM platform for tracking brand mentions and reputation.",
+    highlights: [
+      "Led a three-person team building the .NET 10 backend, React/TypeScript frontend, and AI features powered by Amazon Bedrock.",
+      "Designed a 74-resource Multi-AZ AWS stack with CloudFormation, ECS Fargate, and RDS. Automated deployments and rollbacks with GitHub Actions OIDC.",
+    ],
     tags: [
       {
         name: "aws-cloud",
@@ -294,9 +301,15 @@ const projects = [
     source_code_link: "https://github.com/AwsStartup/brand-tracker",
   },
   {
+    id: "ai-study-hub",
     name: "AI Study Hub",
+    role: "Project Lead · Java Developer",
     description:
-      "Full-stack AI learning platform powered by React, Spring Boot, and PostgreSQL. Features RAG-based AI Q&A with document processing, embeddings, semantic search, and citations, plus Gemini/OpenAI chat, quizzes, flashcards, moderation, RBAC, and AI quota management.",
+      "A full-stack learning platform that helps students ask questions about their study materials and generate practice exercises.",
+    highlights: [
+      "Built a retrieval-augmented generation pipeline that processes documents, searches embeddings, and cites sources in answers.",
+      "Integrated Gemini and OpenAI for chat, quizzes, and flashcards. Implemented role-based access, usage quotas, and moderation.",
+    ],
     tags: [
       {
         name: "react",
@@ -318,7 +331,11 @@ const projects = [
     image: aistudyhub,
     source_code_link: "https://github.com/SWP-TEAM-4/AI-Study-Hub",
   },
+];
+
+const projects = [
   {
+    id: "zillcode",
     name: "ZillCode.Com",
     description:
       "E-commerce-style platform for selling source code and digital services, developed from scratch in pure PHP over 4 years of continuous building. Built with a PHP backend, MySQL database, and Bootstrap frontend with hands-on production optimization.",
@@ -340,6 +357,7 @@ const projects = [
     source_code_link: "https://github.com/huyplay",
   },
   {
+    id: "zillhost",
     name: "ZillHost.Com",
     description:
       "Hosting sales and service management platform built on WHMCS with custom-designed landing pages and UI/UX optimization. Covers Ubuntu server setup, cPanel hosting configuration, automated service deployment, and ongoing performance tuning.",
@@ -360,6 +378,18 @@ const projects = [
     image: zillhost,
     source_code_link: "https://github.com/huyplay",
   },
+  {
+    id: "kora-war",
+    name: "Kora War",
+    description:
+      "A personal 3D mobile strategy card game built with Godot and TypeScript, with server-authoritative 1v1 multiplayer and a deterministic 20 Hz simulation.",
+    tags: [
+      { name: "godot", color: "blue-text-gradient" },
+      { name: "typescript", color: "pink-text-gradient" },
+    ],
+    image: koraWarBattle,
+    source_code_link: "https://github.com/huyplay/Kora-War",
+  },
 ];
 
-export { services, technologies, experiences, credentials, projects };
+export { services, technologies, experiences, credentials, featuredProjects, projects };

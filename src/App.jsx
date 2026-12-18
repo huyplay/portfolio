@@ -12,7 +12,6 @@ import {
   Works,
   StarsCanvas,
 } from "./components";
-import { GamePortfolio } from "./components/GamePortfolio";
 import CanvasErrorBoundary from "./components/CanvasErrorBoundary";
 
 const canRender3D = WebGL.isWebGL2Available() || WebGL.isWebGLAvailable();
@@ -22,18 +21,17 @@ const App = () => {
     <MotionConfig reducedMotion='user'>
       <div id='top' className='relative z-0 bg-primary'>
         <a className='skip-link' href='#main-content'>
-          Đến nội dung chính
+          Skip to main content
         </a>
         <Navbar />
         <main id='main-content' tabIndex={-1}>
           <div className='bg-hero-pattern bg-cover bg-no-repeat bg-center'>
             <Hero canRender3D={canRender3D} />
           </div>
-          <GamePortfolio />
+          <Works />
           <About />
           <Experience />
           <Tech canRender3D={canRender3D} />
-          <Works />
           <Feedbacks />
           <div className='relative z-0'>
             <Contact canRender3D={canRender3D} />
